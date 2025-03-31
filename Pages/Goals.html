@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Goals Tracker</title>
+  <!--favicon-->
+  <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #bfbfbf;
+      color: white;
+    }
+    
+    .header {
+      background-color: #e63946;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin: 20px;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .header a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+    .breadcrumb {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+    }
+    
+    .summary-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px;
+    }
+    
+    .summary-card {
+      background-color: #222;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .summary-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    
+    .summary-label {
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+    
+    .goals-container {
+      margin: 30px 20px;
+    }
+    
+    .section-heading {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e63946;
+      padding-bottom: 5px;
+      width: fit-content;
+    }
+    
+    .goal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .goal-card {
+      background-color: #222;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background-color: #333;
+    }
+    
+    .goal-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .goal-status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+    
+    .in-progress {
+      background-color: #3a86ff;
+    }
+    
+    .completed {
+      background-color: #38b000;
+    }
+    
+    .not-started {
+      background-color: #6c757d;
+    }
+    
+    .goal-content {
+      padding: 15px;
+    }
+    
+    .goal-description {
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+    
+    .progress-container {
+      margin-top: 15px;
+    }
+    
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background-color: #444;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 5px;
+    }
+    
+    .progress-strength {
+      background-color: #3a86ff;
+    }
+    
+    .progress-cardio {
+      background-color: #ff006e;
+    }
+    
+    .progress-weight {
+      background-color: #8ac926;
+    }
+    
+    .progress-steps {
+      background-color: #ffbe0b;
+    }
+    
+    .goal-metrics {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+    
+    .milestone-container {
+      margin-top: 20px;
+    }
+    
+    .milestone {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .milestone-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.7rem;
+      color: white;
+    }
+    
+    .milestone-completed {
+      background-color: #38b000;
+    }
+    
+    .milestone-incomplete {
+      background-color: #555;
+    }
+    
+    .milestone-text {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>GOALS</h1>
+    <div class="breadcrumb"><p><a href="/Fitness-Trainer-Portfolio/welcome.php">Dashboard </a>/ <a
+      href="/Fitness-Trainer-Portfolio/Pages/Goals.html">Goals</a></p></div>
+  </div>
+  
+  <div class="summary-container">
+    <div class="summary-card">
+      <div class="summary-value">67%</div>
+      <div class="summary-label">OVERALL PROGRESS</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-value">5</div>
+      <div class="summary-label">ACTIVE GOALS</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-value">2</div>
+      <div class="summary-label">COMPLETED GOALS</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-value">18</div>
+      <div class="summary-label">DAYS STREAK</div>
+    </div>
+  </div>
+  
+  <div class="goals-container">
+    <div class="section-heading">IN PROGRESS</div>
+    
+    <div class="goal-cards">
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">Bench Press Target</div>
+          <div class="goal-status in-progress">75% Complete</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Increase bench press max from 185lbs to 225lbs.</div>
+          
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Current: 215 lbs</span>
+              <span>Target: 225 lbs</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-strength" style="width: 75%"></div>
+            </div>
+          </div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Reach 195 lbs (Completed on Feb 12)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Reach 205 lbs (Completed on Feb 28)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Reach 215 lbs (Completed on Mar 5)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Reach 225 lbs</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Start date: Jan 15, 2025</div>
+            <div>Target date: Mar 30, 2025</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">10K Run Time</div>
+          <div class="goal-status in-progress">60% Complete</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Improve 10K run time from 55 minutes to 45 minutes.</div>
+          
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Current: 49 min</span>
+              <span>Target: 45 min</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-cardio" style="width: 60%"></div>
+            </div>
+          </div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Run 10K in 53 min (Completed on Jan 25)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Run 10K in 51 min (Completed on Feb 10)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Run 10K in 49 min (Completed on Mar 1)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Run 10K in 47 min</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Run 10K in 45 min</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Start date: Jan 10, 2025</div>
+            <div>Target date: Apr 10, 2025</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">Weight Loss</div>
+          <div class="goal-status in-progress">40% Complete</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Reduce weight from 190 lbs to 170 lbs through diet and exercise.</div>
+          
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Current: 182 lbs</span>
+              <span>Target: 170 lbs</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-weight" style="width: 40%"></div>
+            </div>
+          </div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Reach 185 lbs (Completed on Feb 20)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Reach 180 lbs</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Reach 175 lbs</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Reach 170 lbs</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Start date: Feb 1, 2025</div>
+            <div>Target date: May 1, 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="goals-container">
+    <div class="section-heading">COMPLETED</div>
+    
+    <div class="goal-cards">
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">Daily Step Count</div>
+          <div class="goal-status completed">Completed</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Maintain average of 10,000 steps daily for one month.</div>
+          
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Achieved: 11,457 steps avg</span>
+              <span>Target: 10,000 steps</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-steps" style="width: 100%"></div>
+            </div>
+          </div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Week 1 average: 10,234 steps</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Week 2 average: 10,879 steps</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Week 3 average: 11,345 steps</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Week 4 average: 11,457 steps</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Started: Jan 1, 2025</div>
+            <div>Completed: Jan 31, 2025</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">First Pull-up</div>
+          <div class="goal-status completed">Completed</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Perform first unassisted pull-up through progressive training.</div>
+          
+          <div class="progress-container">
+            <div class="progress-label">
+              <span>Achieved: 3 pull-ups</span>
+              <span>Target: 1 pull-up</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill progress-strength" style="width: 100%"></div>
+            </div>
+          </div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Band-assisted pull-ups (Completed on Dec 15, 2024)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">Negative pull-ups (Completed on Jan 10, 2025)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">First unassisted pull-up (Completed on Feb 5, 2025)</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-completed">✓</div>
+              <div class="milestone-text">3 consecutive pull-ups (Completed on Feb 20, 2025)</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Started: Dec 1, 2024</div>
+            <div>Completed: Feb 20, 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="goals-container">
+    <div class="section-heading">UPCOMING</div>
+    
+    <div class="goal-cards">
+      <div class="goal-card">
+        <div class="goal-header">
+          <div class="goal-title">Half Marathon</div>
+          <div class="goal-status not-started">Not Started</div>
+        </div>
+        <div class="goal-content">
+          <div class="goal-description">Complete a half marathon (13.1 miles) in under 2 hours.</div>
+          
+          <div class="milestone-container">
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Complete 8-mile run</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Complete 10-mile run</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Complete 12-mile run</div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-check milestone-incomplete"></div>
+              <div class="milestone-text">Complete half marathon</div>
+            </div>
+          </div>
+          
+          <div class="goal-metrics">
+            <div>Start date: Apr 15, 2025</div>
+            <div>Target date: Jul 15, 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

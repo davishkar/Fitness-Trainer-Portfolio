@@ -91,8 +91,8 @@
     display: block;
     width: 100%;
     padding: 1rem;
+    color: var(--white-color) !important;
     background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-    color: var(--light-color);
     border: none;
     border-radius: 5px;
     font-size: 1.1rem;

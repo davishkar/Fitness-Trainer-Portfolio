@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fitness Schedule</title>
+    <!--favicon-->
+    <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #bfbfbf;
+            color: white;
+        }
+        
+        .header {
+            background-color: #e63946;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .header a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background-color: #252525;
+            border-radius: 8px;
+            padding: 20px;
+            width: 22%;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+        
+        .section-header {
+            padding: 0 20px;
+            margin: 30px 0 20px 0;
+            border-bottom: 2px solid #e63946;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .schedule-container {
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+        
+        .schedule-item {
+            background-color: #252525;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .completion-badge {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background-color: #4CAF50;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        .completion-badge.partial {
+            background-color: #3783FF;
+        }
+        
+        .completion-badge.low {
+            background-color: #F39C12;
+        }
+        
+        .schedule-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .schedule-description {
+            margin-bottom: 15px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .progress-bar-container {
+            background-color: #444;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .progress-bar.green {
+            background-color: #4CAF50;
+        }
+        
+        .progress-bar.blue {
+            background-color: #3783FF;
+        }
+        
+        .progress-bar.orange {
+            background-color: #F39C12;
+        }
+        
+        .tasks-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .task-item {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .task-checkbox {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 18px;
+            height: 18px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .task-checkbox.completed {
+            background-color: #4CAF50;
+        }
+        
+        .task-checkbox.completed:after {
+            content: "✓";
+            color: white;
+            font-size: 12px;
+        }
+        
+        .date-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .btn-container {
+            margin: 20px;
+        }
+        
+        .start-btn {
+            background-color: #e63946;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .plan-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        .plan-card {
+            background-color: #252525;
+            border-radius: 8px;
+            width: calc(25% - 15px);
+            overflow: hidden;
+        }
+        
+        .plan-image {
+            height: 120px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+        
+        .plan-badge {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .plan-badge.easy {
+            background-color: #4CAF50;
+        }
+        
+        .plan-badge.medium {
+            background-color: #F39C12;
+        }
+        
+        .plan-badge.advanced {
+            background-color: #e63946;
+        }
+        
+        .plan-content {
+            padding: 15px;
+            position: relative;
+        }
+        
+        .plan-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .plan-description {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .plan-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .not-started-badge {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background-color: #777;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-wrap: wrap;
+            }
+            
+            .stat-box {
+                width: 45%;
+                margin-bottom: 15px;
+            }
+            
+            .plan-card {
+                width: calc(50% - 10px);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stat-box, .plan-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SCHEDULE</h1>
+        <p><a href="/Fitness-Trainer-Portfolio/welcome.php">Dashboard </a>/ <a
+            href="/Fitness-Trainer-Portfolio/Pages/Schedule.html">Schedule</a></p>
+    </div>
+    
+    <div class="stats-container">
+        <div class="stat-box">
+            <div class="stat-value">72%</div>
+            <div class="stat-label">Overall Progress</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Active Workouts</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Completed Goals</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">24</div>
+            <div class="stat-label">Days Streak</div>
+        </div>
+    </div>
+    
+    <div class="section-header">In Progress</div>
+    
+    <div class="schedule-container">
+        <div class="schedule-item">
+            <div class="completion-badge">75% Complete</div>
+            <div class="schedule-title">Bench Press Target</div>
+            <div class="schedule-description">Increase bench press max from 185lbs to 225lbs through progressive overload.</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar green" style="width: 75%"></div>
+            </div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Reach 195 lbs (Completed on Mar 1)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Reach 205 lbs (Completed on Mar 5)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Reach 215 lbs (Completed on Mar 8)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Reach 225 lbs</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Start date: Feb 15, 2025</span>
+                <span>Target date: Mar 30, 2025</span>
+            </div>
+        </div>
+        
+        <div class="schedule-item">
+            <div class="completion-badge partial">60% Complete</div>
+            <div class="schedule-title">10K Run Time</div>
+            <div class="schedule-description">Improve 10K run time from 55 minutes to 45 minutes with structured training.</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar blue" style="width: 60%"></div>
+            </div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Run 10K in 53 min (Completed on Jan 25)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Run 10K in 51 min (Completed on Feb 10)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Run 10K in 49 min (Completed on Mar 1)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Run 10K in 47 min</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Run 10K in 45 min</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Start date: Jan 10, 2025</span>
+                <span>Target date: Apr 10, 2025</span>
+            </div>
+        </div>
+        
+        <div class="schedule-item">
+            <div class="completion-badge low">40% Complete</div>
+            <div class="schedule-title">Weight Loss</div>
+            <div class="schedule-description">Reduce weight from 190 lbs to 170 lbs through diet and exercise.</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar orange" style="width: 40%"></div>
+            </div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Reach 185 lbs (Completed on Feb 20)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Reach 180 lbs (Completed on Mar 5)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Reach 175 lbs</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Reach 170 lbs</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Start date: Feb 1, 2025</span>
+                <span>Target date: May 1, 2025</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section-header">Completed</div>
+    
+    <div class="schedule-container">
+        <div class="schedule-item">
+            <div class="completion-badge">Completed</div>
+            <div class="schedule-title">Daily Step Count</div>
+            <div class="schedule-description">Maintain average of 10,000 steps daily for one month.</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar green" style="width: 100%"></div>
+            </div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Week 1 average: 10,234 steps (Completed)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Week 2 average: 10,879 steps (Completed)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Week 3 average: 11,345 steps (Completed)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Week 4 average: 11,457 steps (Completed)</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Started: Jan 1, 2025</span>
+                <span>Completed: Jan 31, 2025</span>
+            </div>
+        </div>
+        
+        <div class="schedule-item">
+            <div class="completion-badge">Completed</div>
+            <div class="schedule-title">First Pull-up</div>
+            <div class="schedule-description">Perform first unassisted pull-up through progressive training.</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar green" style="width: 100%"></div>
+            </div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Band-assisted pull-ups (Completed on Dec 15, 2024)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>Negative pull-ups (Completed on Jan 10, 2025)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>First unassisted pull-up (Completed on Feb 5, 2025)</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox completed"></div>
+                    <span>3 consecutive pull-ups (Completed on Feb 20, 2025)</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Started: Dec 1, 2024</span>
+                <span>Completed: Feb 20, 2025</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section-header">Upcoming</div>
+    
+    <div class="schedule-container">
+        <div class="schedule-item">
+            <div class="not-started-badge">Not Started</div>
+            <div class="schedule-title">Half Marathon</div>
+            <div class="schedule-description">Complete a half marathon (13.1 miles) in under 2 hours.</div>
+            <ul class="tasks-list">
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Complete 8-mile run</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Complete 10-mile run</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Complete 12-mile run</span>
+                </li>
+                <li class="task-item">
+                    <div class="task-checkbox"></div>
+                    <span>Complete half marathon</span>
+                </li>
+            </ul>
+            <div class="date-info">
+                <span>Start date: Apr 15, 2025</span>
+                <span>Target date: Jul 15, 2025</span>
+            </div>
+        </div>
+    </div>
+    
+    
+</body>
+</html>

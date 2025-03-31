@@ -1,0 +1,49 @@
+.profile-container {
+    width: 500px;
+    background: #fff;
+    border-radius: 15px 50px 30px 5px;
+    box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset;
+    overflow: hidden;
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.profile-container img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.menu h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+.menu div {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.membership-status {
+    background: #f4f4f4;
+    padding: 5px;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.user-info {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.user-info div {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 5px;
+}

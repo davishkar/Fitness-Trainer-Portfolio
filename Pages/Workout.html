@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Page | Fitness Website</title>
+    <!--favicon-->
+    <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --primary-red: #e63946;
+            --secondary-red: #c1121f;
+            --black: #bfbfbf;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f0f0f0;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--light-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(to right, var(--primary-red), var(--secondary-red));
+            color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/api/placeholder/400/320') center/cover no-repeat;
+            opacity: 0.1;
+            mix-blend-mode: multiply;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-widget {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 250px;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .calendar-title {
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .calendar-month {
+            color: var(--light-gray);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--light-gray);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--medium-gray);
+            padding: 5px 0;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 8px 0;
+            font-size: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--light-gray);
+        }
+
+        .calendar-day:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .calendar-day.today {
+            background-color: var(--primary-red);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .calendar-day.has-workout {
+            position: relative;
+        }
+
+        .calendar-day.has-workout:after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--primary-red);
+        }
+
+        .start-button {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .start-button:hover {
+            background-color: var(--secondary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .level-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 30px 0 20px;
+            position: relative;
+            display: inline-block;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .level-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        .workout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .workout-card {
+            background-color: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .workout-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-red);
+        }
+
+        .workout-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workout-image:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+        }
+
+        .workout-image span {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .workout-details {
+            padding: 20px;
+        }
+
+        .workout-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .workout-description {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+
+        .workout-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: var(--light-gray);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--white);
+            background-color: var(--primary-red);
+            border-radius: 20px;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 2;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .difficulty-badge.advanced {
+            background-color: #d00000;
+        }
+
+        .levels-container {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .calendar-widget {
+                position: static;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .header {
+                text-align: center;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-container">
+            <!-- User Schedule Calendar Widget -->
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <div class="calendar-title">Your Schedule</div>
+                    <div class="calendar-nav">
+                        <button>&lt;</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+                <div class="calendar-month">March 2025</div>
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Su</div>
+                    <div class="calendar-day-header">Mo</div>
+                    <div class="calendar-day-header">Tu</div>
+                    <div class="calendar-day-header">We</div>
+                    <div class="calendar-day-header">Th</div>
+                    <div class="calendar-day-header">Fr</div>
+                    <div class="calendar-day-header">Sa</div>
+
+                    <!-- Calendar days -->
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day">8</div>
+                    <div class="calendar-day has-workout">9</div>
+                    <div class="calendar-day today">10</div>
+                    <div class="calendar-day has-workout">11</div>
+                    <div class="calendar-day">12</div>
+                    <div class="calendar-day has-workout">13</div>
+                    <div class="calendar-day">14</div>
+                    <div class="calendar-day">15</div>
+                    <div class="calendar-day">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day has-workout">18</div>
+                    <div class="calendar-day">19</div>
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                </div>
+            </div>
+
+            <div class="header">
+                <h1>Workout's</h1>
+                <p><a href="/Fitness-Trainer-Portfolio/welcome.php">Dashboard </a>/ <a
+                        href="/Fitness-Trainer-Portfolio/Pages/Workout.html">Workout</a></p>
+            </div>
+        </div>
+
+        <div class="start-section">
+            <button class="start-button">Start Here</button>
+        </div>
+
+        <div class="levels-container">
+            <h2 class="level-title">Level-01</h2>
+
+            <div class="workout-grid">
+                <!-- Workout Card 1 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Easy</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Beginner Full Body</h3>
+                        <p class="workout-description">Perfect for newcomers to fitness. This full-body workout helps
+                            build strength and endurance with simple, effective exercises.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 30 mins</div>
+                            <div class="meta-item">Calories: 150-200</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 2 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Easy</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Cardio Starter</h3>
+                        <p class="workout-description">Boost your cardiovascular health with this beginner-friendly
+                            cardio routine designed to improve stamina and burn calories.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 20 mins</div>
+                            <div class="meta-item">Calories: 120-180</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 3 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Easy</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Flexibility Focus</h3>
+                        <p class="workout-description">Improve your range of motion and prevent injuries with this
+                            stretching routine targeting all major muscle groups.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 25 mins</div>
+                            <div class="meta-item">Calories: 100-150</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 2 Workouts -->
+        <div class="levels-container">
+            <h2 class="level-title">Level-02</h2>
+
+            <div class="workout-grid">
+                <!-- Workout Card 1 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Medium</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Intermediate Strength</h3>
+                        <p class="workout-description">Take your strength to the next level with this intermediate
+                            workout routine focusing on progressive overload principles.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 45 mins</div>
+                            <div class="meta-item">Calories: 250-350</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 2 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Medium</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">HIIT Challenge</h3>
+                        <p class="workout-description">High-intensity interval training to maximize calorie burn,
+                            improve conditioning, and boost your metabolism throughout the day.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 30 mins</div>
+                            <div class="meta-item">Calories: 300-400</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 3 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge">Medium</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Core Crusher</h3>
+                        <p class="workout-description">Focus on your core with this targeted ab and lower back
+                            strengthening routine designed to improve stability and posture.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 25 mins</div>
+                            <div class="meta-item">Calories: 200-280</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3 Workouts -->
+        <div class="levels-container">
+            <h2 class="level-title">Level-03</h2>
+
+            <div class="workout-grid">
+                <!-- Workout Card 1 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge advanced">Advanced</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Power Lifting</h3>
+                        <p class="workout-description">Serious strength training for experienced lifters. Focus on
+                            compound movements and progressive overload to build maximum strength.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 60 mins</div>
+                            <div class="meta-item">Calories: 400-500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 2 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge advanced">Advanced</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Endurance Elite</h3>
+                        <p class="workout-description">Challenge your limits with this high-endurance routine combining
+                            cardio intervals and strength training for peak performance.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 75 mins</div>
+                            <div class="meta-item">Calories: 500-650</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout Card 3 -->
+                <div class="workout-card">
+                    <div class="difficulty-badge advanced">Advanced</div>
+                    <div class="workout-image" style="background-image: url('/api/placeholder/400/320')">
+                        <span>Workout Image</span>
+                    </div>
+                    <div class="workout-details">
+                        <h3 class="workout-title">Athletic Performance</h3>
+                        <p class="workout-description">Enhance speed, agility, and power with this advanced training
+                            program designed for athletes looking to reach their peak.</p>
+                        <div class="workout-meta">
+                            <div class="meta-item">Duration: 90 mins</div>
+                            <div class="meta-item">Calories: 600-750</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

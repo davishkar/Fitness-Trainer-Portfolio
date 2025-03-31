@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracking | Fitness Website</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!--favicon-->
+    <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        :root {
+            --primary-red: #e63946;
+            --secondary-red: #c1121f;
+            --black: #bfbfbf;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f0f0f0;
+            --white: #ffffff;
+            --chart-red: rgba(230, 57, 70, 0.8);
+            --chart-red-light: rgba(230, 57, 70, 0.2);
+            --chart-gray: rgba(102, 102, 102, 0.8);
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--light-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary-red), var(--secondary-red));
+            color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/api/placeholder/400/320') center/cover no-repeat;
+            opacity: 0.1;
+            mix-blend-mode: multiply;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .header a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-red);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-red);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--light-gray);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .chart-container {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .chart-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .chart-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        
+        .achievement-section {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .achievement-item {
+            background-color: var(--black);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .achievement-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .achievement-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--primary-red);
+        }
+        
+        .achievement-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        
+        .achievement-date {
+            font-size: 12px;
+            color: var(--medium-gray);
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 30px;
+            background-color: var(--black);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-red), var(--secondary-red));
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .progress-label {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .goal-section {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .goal-list {
+            margin-top: 20px;
+        }
+        
+        .goal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .goal-info {
+            flex-grow: 1;
+        }
+        
+        .goal-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        
+        .goal-description {
+            font-size: 14px;
+            color: var(--medium-gray);
+        }
+        
+        .goal-progress {
+            width: 30%;
+        }
+        
+        .body-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .metric-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+        
+        .metric-change {
+            font-size: 14px;
+            color: #4CAF50;
+        }
+        
+        .metric-change.negative {
+            color: var(--primary-red);
+        }
+        
+        .circular-chart {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        
+        .circular-chart canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .circular-chart .percent {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        @media (max-width: 768px) {
+            .chart-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .stat-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Progress Tracking</h1>
+            <p><a href="/Fitness-Trainer-Portfolio/welcome.php">Dashboard </a>/ <a
+                href="/Fitness-Trainer-Portfolio/Pages/Schedule.html">Progress</a></p>
+        </div>
+        
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-label">Workouts Completed</div>
+                <div class="stat-value">43</div>
+                <div class="stat-label">Last 30 Days</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Hours Trained</div>
+                <div class="stat-value">28.5</div>
+                <div class="stat-label">Last 30 Days</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Calories Burned</div>
+                <div class="stat-value">12,450</div>
+                <div class="stat-label">Last 30 Days</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Days</div>
+            </div>
+        </div>
+        
+        <!-- Weight/Body Metrics -->
+        <div class="body-metrics">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">Weight</div>
+                    <div>
+                        <div class="metric-value">175 lbs</div>
+                        <div class="metric-change">-5.2 lbs (30 days)</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="weightChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">Body Fat</div>
+                    <div>
+                        <div class="metric-value">18.2%</div>
+                        <div class="metric-change">-1.8% (30 days)</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="bodyFatChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Workout Distribution -->
+        <div class="chart-container">
+            <h2 class="chart-title">Workout Distribution</h2>
+            <div class="chart-row">
+                <div class="chart-wrapper">
+                    <canvas id="workoutPieChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="workoutBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Strength Progress -->
+        <div class="chart-container">
+            <h2 class="chart-title">Strength Progress</h2>
+            <div class="chart-row">
+                <div class="chart-wrapper">
+                    <canvas id="strengthChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Goals Section -->
+        <div class="goal-section">
+            <h2 class="chart-title">Current Goals</h2>
+            <div class="goal-list">
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <div class="goal-title">Weight Loss</div>
+                        <div class="goal-description">Lose 15 lbs by June 1st</div>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 35%">
+                                <span class="progress-label">35%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <div class="goal-title">Cycling</div>
+                        <div class="goal-description">Cycling a 20K under 50 minutes</div>
+                    </div>
+                <div class="goal-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 70%">
+                            <span class="progress-label">70%</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <div class="goal-title">Running</div>
+                        <div class="goal-description">Run a 10K under 50 minutes</div>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 45%">
+                                <span class="progress-label">45%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <div class="goal-title">Daily Steps</div>
+                        <div class="goal-description">10,000 steps every day</div>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 85%">
+                                <span class="progress-label">85%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                </div>
+                
+                <!-- Achievements Section -->
+                <div class="achievement-section">
+                    <h2 class="chart-title">Recent Achievements</h2>
+                    <div class="achievement-grid">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🔥</div>
+                            <div class="achievement-name">30-Day Streak</div>
+                            <div class="achievement-date">Feb 15, 2025</div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">💪</div>
+                            <div class="achievement-name">200lb Bench</div>
+                            <div class="achievement-date">Mar 5, 2025</div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏃</div>
+                            <div class="achievement-name">5K Personal Best</div>
+                            <div class="achievement-date">Mar 10, 2025</div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">⏱️</div>
+                            <div class="achievement-name">1hr+ Workout x10</div>
+                            <div class="achievement-date">Feb 28, 2025</div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏋️</div>
+                            <div class="achievement-name">300lb Deadlift</div>
+                            <div class="achievement-date">Mar 12, 2025</div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">📊</div>
+                            <div class="achievement-name">5% Body Fat Loss</div>
+                            <div class="achievement-date">Jan 30, 2025</div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                
+                <script>
+                // Chart configuration
+                const chartConfig = {
+                    // Common options for all charts
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#f0f0f0'
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#f0f0f0'
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: '#f0f0f0'
+                                }
+                            }
+                        }
+                    }
+                };
+                
+                // Create weight chart
+                const weightCtx = document.getElementById('weightChart').getContext('2d');
+                const weightChart = new Chart(weightCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan 15', 'Jan 22', 'Feb 1', 'Feb 8', 'Feb 15', 'Feb 22', 'Mar 1', 'Mar 8', 'Mar 15'],
+                        datasets: [{
+                            label: 'Weight (lbs)',
+                            data: [185, 183.5, 182, 180.5, 179, 177.5, 176.8, 176, 175],
+                            borderColor: '#e63946',
+                            backgroundColor: 'rgba(230, 57, 70, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        ...chartConfig.options,
+                        plugins: {
+                            ...chartConfig.options.plugins,
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        }
+                    }
+                });
+                
+                // Create body fat chart
+                const bodyFatCtx = document.getElementById('bodyFatChart').getContext('2d');
+                const bodyFatChart = new Chart(bodyFatCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan 15', 'Jan 22', 'Feb 1', 'Feb 8', 'Feb 15', 'Feb 22', 'Mar 1', 'Mar 8', 'Mar 15'],
+                        datasets: [{
+                            label: 'Body Fat (%)',
+                            data: [22, 21.6, 21.2, 20.5, 19.8, 19.3, 18.8, 18.5, 18.2],
+                            borderColor: '#e63946',
+                            backgroundColor: 'rgba(230, 57, 70, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        ...chartConfig.options,
+                        plugins: {
+                            ...chartConfig.options.plugins,
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        }
+                    }
+                });
+                
+                // Create workout pie chart
+                const workoutPieCtx = document.getElementById('workoutPieChart').getContext('2d');
+                const workoutPieChart = new Chart(workoutPieCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Strength', 'Cardio', 'HIIT', 'Flexibility', 'Recovery'],
+                        datasets: [{
+                            data: [40, 25, 15, 10, 10],
+                            backgroundColor: [
+                                '#e63946',
+                                '#457b9d',
+                                '#1d3557',
+                                '#a8dadc',
+                                '#f1faee'
+                            ],
+                            borderColor: '#333333',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#f0f0f0',
+                                    padding: 15
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Workout Type Distribution',
+                                color: '#f0f0f0',
+                                font: {
+                                    size: 16
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Create workout bar chart
+                const workoutBarCtx = document.getElementById('workoutBarChart').getContext('2d');
+                const workoutBarChart = new Chart(workoutBarCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Average Workout Duration (min)',
+                            data: [45, 60, 0, 75, 60, 90, 30],
+                            backgroundColor: '#e63946',
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        ...chartConfig.options,
+                        plugins: {
+                            ...chartConfig.options.plugins,
+                            title: {
+                                display: true,
+                                text: 'Workout Duration by Day',
+                                color: '#f0f0f0',
+                                font: {
+                                    size: 16
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Create strength chart
+                const strengthCtx = document.getElementById('strengthChart').getContext('2d');
+                const strengthChart = new Chart(strengthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                        datasets: [
+                            {
+                                label: 'Bench Press (lbs)',
+                                data: [165, 170, 175, 180, 185, 190, 195, 195, 200, 205, 210, 215],
+                                borderColor: '#e63946',
+                                backgroundColor: 'transparent',
+                                tension: 0.3
+                            },
+                            {
+                                label: 'Squat (lbs)',
+                                data: [225, 235, 245, 255, 265, 275, 285, 290, 295, 305, 315, 325],
+                                borderColor: '#457b9d',
+                                backgroundColor: 'transparent',
+                                tension: 0.3
+                            },
+                            {
+                                label: 'Deadlift (lbs)',
+                                data: [245, 255, 265, 275, 285, 290, 300, 310, 315, 325, 335, 345],
+                                borderColor: '#a8dadc',
+                                backgroundColor: 'transparent',
+                                tension: 0.3
+                            }
+                        ]
+                    },
+                    options: {
+                        ...chartConfig.options,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            ...chartConfig.options.plugins,
+                            title: {
+                                display: true,
+                                text: '1 Rep Max Progress',
+                                color: '#f0f0f0',
+                                font: {
+                                    size: 16
+                                }
+                            }
+                        }
+                    }
+                });
+                </script>
+                </body>
+                </html>
